@@ -8,6 +8,9 @@ import FAQ from "./components/FAQ";
 import faqData from "./data/faqData";
 import CallToAction from "./components/CallToAction";
 import Footer from "./components/Footer";
+import CallToAction from "./components/CallToAction";
+import Footer from "./components/Footer";
+import CookieConsent from "./components/CookieConsent";
 
 function App() {
   return (
@@ -23,6 +26,8 @@ function App() {
         <CallToAction />
       </main>
       <Footer />
+      <CallToAction />
+      <CookieConsent />
     </div>
   );
 }
