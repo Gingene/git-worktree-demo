@@ -2,19 +2,20 @@
    SalesPilot CRM — Design System & Global Styles
    ======================================== */
 
-/* --- CSS Custom Properties --- */
+/* --- CSS Custom Properties (Light Theme Default) --- */
 :root {
-  /* Colors */
-  --color-bg: #0a0e1a;
-  --color-bg-elevated: #111827;
-  --color-bg-card: #1a2035;
-  --color-bg-card-hover: #1f2847;
-  --color-surface: #252d44;
+  /* Colors — Light Theme */
+  --color-bg: #f8fafc;
+  --color-bg-elevated: #f1f5f9;
+  --color-bg-card: #ffffff;
+  --color-bg-card-hover: #f0f4ff;
+  --color-surface: #e8edf5;
+  --color-navbar-bg: rgba(248, 250, 252, 0.88);
 
   --color-primary: #6366f1;
   --color-primary-light: #818cf8;
   --color-primary-dark: #4f46e5;
-  --color-primary-glow: rgba(99, 102, 241, 0.25);
+  --color-primary-glow: rgba(99, 102, 241, 0.15);
 
   --color-accent: #06b6d4;
   --color-accent-light: #22d3ee;
@@ -23,13 +24,13 @@
   --color-warning: #f59e0b;
   --color-error: #ef4444;
 
-  --color-text: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
-  --color-text-inverse: #0f172a;
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #f1f5f9;
 
-  --color-border: rgba(148, 163, 184, 0.12);
-  --color-border-hover: rgba(148, 163, 184, 0.25);
+  --color-border: rgba(15, 23, 42, 0.1);
+  --color-border-hover: rgba(15, 23, 42, 0.2);
 
   /* Typography */
   --font-sans: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif;
@@ -69,9 +70,9 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
   --shadow-glow: 0 0 40px var(--color-primary-glow);
 
   /* Transitions */
@@ -82,6 +83,30 @@
   /* Layout */
   --container-max: 1200px;
   --navbar-height: 72px;
+}
+
+/* --- Dark Theme Overrides --- */
+[data-theme="dark"] {
+  --color-bg: #0a0e1a;
+  --color-bg-elevated: #111827;
+  --color-bg-card: #1a2035;
+  --color-bg-card-hover: #1f2847;
+  --color-surface: #252d44;
+  --color-navbar-bg: rgba(10, 14, 26, 0.88);
+
+  --color-primary-glow: rgba(99, 102, 241, 0.25);
+
+  --color-text: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #0f172a;
+
+  --color-border: rgba(148, 163, 184, 0.12);
+  --color-border-hover: rgba(148, 163, 184, 0.25);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
 /* --- Reset & Base --- */
@@ -96,6 +121,28 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--navbar-height);
+}
+
+/* --- Theme Transition --- */
+html,
+html *,
+html *::before,
+html *::after {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* 避免影響動畫效能的元素 */
+html .hero__gradient,
+html .hero__mockup {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    opacity var(--transition-base),
+    transform var(--transition-slow);
 }
 
 body {
@@ -265,7 +312,7 @@ button {
   right: 0;
   height: var(--navbar-height);
   z-index: 1000;
-  background: rgba(10, 14, 26, 0.8);
+  background: var(--color-navbar-bg);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -327,6 +374,43 @@ button {
 
 .navbar__link:hover::after {
   width: 100%;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* --- Theme Toggle Button --- */
+.navbar__theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.navbar__theme-toggle:hover {
+  color: var(--color-primary-light);
+  background: var(--color-primary-glow);
+  border-color: var(--color-primary-light);
+  transform: rotate(15deg) scale(1.1);
+}
+
+.navbar__theme-toggle svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .navbar__toggle {
